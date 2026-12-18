@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#facc15">
+<meta name="description" content="هدف بوتس (HADAF BOTS) - حلول احترافية وبوتات مخصصة لإدارة وتنظيم مجتمعك وتصميم السيرفرات.">
+<title>هدف بوتس | HADAF BOTS - Bot Solutions</title>
+<style>
+:root{
+  --bg:#0b0b0c;
+  --panel:#141416;
+  --panel2:#1b1b1e;
+  --text:#fefce8;
+  --muted:#d4d4d8;
+  --line:rgba(250,204,21,0.35);
+  --accent:#facc15;
+  --accent-strong:#eab308;
+  --accent-soft:rgba(250,204,21,0.12);
+  --black:#09090b;
+  --white:#fff;
+  --danger:#ef4444;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,12,0.92);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px;color:var(--accent)}
+.brand span{color:var(--text)}
+nav{display:flex;gap:20px;color:var(--muted);font-size:14px;font-weight:700}
+nav a:hover{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;background:var(--accent);color:var(--black);font-weight:800;border:1px solid var(--accent);transition:.2s;cursor:pointer;font-family:inherit;font-size:13.5px}
+.btn:hover{transform:translateY(-2px);background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn.added{background:#22c55e;border-color:#22c55e;color:#052e16}
+
+.cart-toggle{position:relative;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;background:var(--panel2);border:1.5px solid var(--accent);color:var(--accent);font-weight:800;cursor:pointer;font-family:inherit;font-size:13.5px;transition:.2s}
+.cart-toggle:hover{background:var(--accent-soft);transform:translateY(-1px)}
+.cart-badge{background:var(--accent);color:var(--black);min-width:22px;height:22px;border-radius:99px;display:inline-grid;place-items:center;font-size:12px;font-weight:900;padding:0 5px}
+
+.hero{padding:92px 0 76px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(250,204,21,0.16),transparent 60%)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(250,204,21,0.12);border-radius:50%;top:5px;left:-140px;box-shadow:0 0 0 45px rgba(250,204,21,0.06),0 0 0 90px rgba(250,204,21,0.03);pointer-events:none}
+.eyebrow{display:inline-block;border:1px solid var(--accent);border-radius:99px;padding:6px 13px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.5px;background:var(--accent-soft)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.12;margin:22px 0 18px;letter-spacing:-2px;color:var(--accent)}
+.hero p{max-width:650px;color:var(--muted);font-size:18px;margin:0 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:35px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.hero-note b{color:var(--accent);margin-left:7px}
+
+section{padding:76px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:34px;margin:5px 0 0;color:var(--accent)}
+.section-head p{color:var(--muted);margin:0;max-width:440px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(155deg,rgba(250,204,21,0.16),rgba(20,20,22,0.96));border:1.5px solid var(--accent);border-radius:17px;padding:23px;min-height:230px;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent-strong);box-shadow:0 14px 30px rgba(250,204,21,0.16)}
+.card.featured{background:linear-gradient(155deg,rgba(250,204,21,0.26),rgba(20,20,22,0.96));border-width:2px}
+.card .icon{width:45px;height:45px;border:1px solid var(--accent);border-radius:12px;display:grid;place-items:center;font-size:21px;margin-bottom:17px;background:var(--accent-soft);color:var(--accent)}
+.card h3{margin:0 0 7px;font-size:19px;color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.card-foot{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.price{font-size:18px;font-weight:900;color:var(--accent)}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.card-more{font-size:12px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:color .2s}
+.card:hover .card-more{color:var(--white)}
+.card-btns{display:flex;align-items:center;gap:8px}
+
+.custom{background:linear-gradient(110deg,rgba(250,204,21,0.18),rgba(20,20,22,0.96));border:1.5px solid var(--accent);border-radius:20px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.custom h2{margin:0 0 8px;font-size:27px;color:var(--accent)}
+.custom p{color:var(--muted);margin:0;max-width:650px}
+.custom .price{margin-top:18px}
+
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cmd-window{background:#09090b;border:1.5px solid var(--accent);border-radius:14px;overflow:hidden;direction:ltr;text-align:left;font-family:"Courier New",Consolas,monospace;margin-top:16px}
+.cmd-bar{background:var(--accent);color:var(--black);padding:7px 12px;font-size:12.5px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmd-body{padding:15px;font-size:13.5px;color:#fef08a;line-height:1.8}
+.cmd-body .comment{color:#a1a1aa}
+.cmd-body .ok{color:#4ade80;font-weight:bold}
+.copy-btn{background:var(--black);color:var(--accent);border:none;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer;font-family:Tahoma,Arial,sans-serif}
+.copy-btn:hover{background:#18181b;color:var(--white)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:linear-gradient(155deg,rgba(250,204,21,0.1),rgba(20,20,22,0.95));border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:14px;padding:20px}
+.step strong{font-size:13px;color:var(--accent)}
+.step h3{margin:10px 0 5px;color:var(--accent)}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+.contact{background:var(--accent);color:var(--black);border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact .kicker{color:#3f3f46}
+.contact p{color:#27272a;margin:5px 0 0;font-weight:700}
+.contact .btn{background:var(--black);color:var(--accent);border-color:var(--black)}
+.contact .btn:hover{background:#18181b;color:var(--white)}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* Modal */
+.bot-modal{position:fixed;inset:0;z-index:1000;background:rgba(7,8,10,0.88);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.bot-modal.open{opacity:1;visibility:visible}
+.modal-box{width:min(740px,100%);max-height:94vh;overflow-y:auto;background:linear-gradient(155deg,#1d2026,#131519);border:1.5px solid var(--accent);border-radius:22px;padding:24px;position:relative;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:0 24px 60px #000000aa}
+.bot-modal.open .modal-box{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:18px;left:18px;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:#1a1d22;color:var(--accent);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s;z-index:2}
+.modal-close:hover{background:var(--accent);color:var(--black)}
+.modal-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.modal-icon{width:48px;height:48px;border-radius:13px;border:1px solid var(--accent);background:var(--accent-soft);display:grid;place-items:center;font-size:24px;flex-shrink:0;color:var(--accent)}
+.modal-head h3{margin:0;font-size:22px;color:var(--accent)}
+.modal-tag{font-size:12px;color:var(--muted)}
+
+.yt-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#08090b;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 12px 30px #00000077}
+.yt-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-fallback{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#121418;border:1px solid var(--line);border-radius:11px;padding:9px 14px;margin-bottom:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.yt-fallback a{color:var(--accent);font-weight:700;text-decoration:underline}
+
+.modal-features{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.modal-features li{background:#121418;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--text);display:flex;align-items:center;gap:8px}
+.modal-features li::before{content:"✓";color:var(--accent);font-weight:900}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.modal-price-box span{display:block;font-size:11.5px;color:var(--muted)}
+.modal-price-box strong{font-size:21px;color:var(--accent)}
+
+/* Smart Cart Drawer */
+.cart-overlay{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.25s}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;left:0;height:100vh;width:min(400px,92vw);z-index:1101;background:#121214;border-right:1.5px solid var(--accent);display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .3s cubic-bezier(.16,1,.3,1);box-shadow:16px 0 40px rgba(0,0,0,0.6)}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.cart-head h3{margin:0;color:var(--accent);font-size:20px}
+.cart-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.cart-empty{text-align:center;color:var(--muted);padding:50px 16px;font-size:14px}
+.cart-empty .empty-icon{font-size:42px;margin-bottom:10px;opacity:0.7}
+.cart-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cart-item-info{display:flex;align-items:center;gap:10px}
+.cart-item-icon{font-size:22px}
+.cart-item-name{font-size:14px;font-weight:700;color:var(--text)}
+.cart-item-price{font-size:12.5px;color:var(--accent);font-weight:800}
+.cart-remove{background:transparent;border:1px solid rgba(239,68,68,0.45);color:#f87171;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:13px;display:grid;place-items:center;transition:.2s}
+.cart-remove:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.cart-foot{padding:18px 20px;border-top:1px solid var(--line);background:#0e0e10}
+.cart-total{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cart-total span{color:var(--muted);font-size:14px}
+.cart-total strong{color:var(--accent);font-size:22px}
+.cart-actions{display:flex;flex-direction:column;gap:8px}
+.cart-clear{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:12.5px}
+.cart-clear:hover{color:#fff;border-color:var(--muted)}
+
+.toast{position:fixed;top:92px;left:22px;z-index:1200;background:linear-gradient(145deg,#18181b,#101012);border:1.5px solid var(--accent);color:var(--text);padding:12px 16px;border-radius:14px;font-size:13.5px;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,0.65);transform:translateX(-120%);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .25s;display:flex;align-items:center;gap:12px;min-width:260px;max-width:340px}
+.toast.show{transform:translateX(0);opacity:1}
+.toast-icon{width:44px;height:44px;border-radius:11px;border:1px solid var(--accent);background:var(--accent-soft);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.toast-info{display:flex;flex-direction:column;gap:2px}
+.toast-status{font-size:11.5px;color:#4ade80;font-weight:800}
+.toast-title{font-size:13.5px;color:var(--text);font-weight:800}
+.toast-price{font-size:12px;color:var(--accent);font-weight:700}
+
+@media(max-width:960px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){nav{display:none}.grid,.guide-grid{grid-template-columns:repeat(2,1fr)}.custom,.contact{align-items:flex-start;flex-direction:column}.hero{padding:75px 0 60px}}
+@media(max-width:540px){.grid,.grid-4,.guide-grid,.steps,.modal-features{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.hero p{font-size:16px}.contact{padding:28px}.custom{padding:25px}.modal-box{padding:18px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#">هدف بوتس <span>| HADAF BOTS</span></a>
+  <nav>
+    <a href="#design-server">صمم سيرفرك</a>
+    <a href="#bots">معرض البوتات</a>
+    <a href="#run-bot">تشغيل البوت</a>
+    <a href="#custom">البرمجة الخاصة</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="cart-toggle" type="button" id="cartOpenBtn" aria-label="فتح سلة المشتريات">
+      🛒 السلة <span class="cart-badge" id="cartCount">0</span>
+    </button>
+    <a class="btn" href="#contact">اطلب الآن</a>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">هدف بوتس • SMART BOT SOLUTIONS</span>
+  <h1>ارتقِ بسيرفرك<br><span style="color:#fefce8">مع هدف بوتس (HADAF BOTS)</span></h1>
+  <p>هدف بوتس (HADAF BOTS) يقدم بوتات عملية واحترافية تساعدك على تنظيم مجتمعك، إدارة أعضائك، وتقديم تجربة أفضل داخل سيرفرك.</p>
+  <div class="actions">
+    <a class="btn" href="#design-server">صمم سيرفرك</a>
+    <a class="btn ghost" href="#bots">استكشف البوتات</a>
+  </div>
+  <div class="hero-note"><span><b>13+</b> حلول متنوعة</span><span><b>Cart</b> سلة مشتريات ذكية</span><span><b>WhatsApp</b> تواصل مباشر (0540690511)</span></div>
+</div></section>
+
+<section id="design-server"><div class="wrap">
+  <div class="section-head">
+    <div><div class="kicker">SERVER SETUP</div><h2>صمم سيرفرك</h2></div>
+    <p>أضف الخدمات التي تحتاجها إلى السلة الذكية ليتم حساب المجموع تلقائياً وإرسالها في رسالة واحدة.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="icon">📁</div>
+      <h3>تصميم الرومات</h3>
+      <p>ترتيب وتنسيق كامل لجميع رومات السيرفر (الكتابة والصوتية) بشكل مرتب ومنظم.</p>
+      <div class="card-foot">
+        <div class="price">25 ر.س</div>
+        <button class="btn sm" type="button" onclick="addToCart('srv-rooms','تصميم الرومات',25,'📁')">+ أضف للسلة</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="icon">📝</div>
+      <h3>أسئلة أول الدخول</h3>
+      <p>الواجهة والأسئلة التي تظهر للعضو أول ما يدخل السيرفر لتحديد اختياراته أو رتبته تلقائياً.</p>
+      <div class="card-foot">
+        <div class="price">13 ر.س</div>
+        <button class="btn sm" type="button" onclick="addToCart('srv-onboarding','أسئلة أول الدخول',13,'📝')">+ أضف للسلة</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="icon">🎖️</div>
+      <h3>الرتب والصلاحيات</h3>
+      <p>إنشاء وتنظيم رتب السيرفر وترتيبها وضبط صلاحياتها بدقة واحترافية.</p>
+      <div class="card-foot">
+        <div class="price">30 ر.س</div>
+        <button class="btn sm" type="button" onclick="addToCart('srv-roles','الرتب والصلاحيات',30,'🎖️')">+ أضف للسلة</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="icon">🧑‍💼</div>
+      <h3>فريق الدعم</h3>
+      <p>فريق دعم فني وإداري متكامل لخدمة أعضائك، الرد على التذاكر، ومتابعة سيرفرك يومياً.</p>
+      <div class="card-foot">
+        <div class="price">100 ر.س <small>شهرياً</small></div>
+        <button class="btn sm" type="button" onclick="addToCart('srv-support','فريق الدعم (شهرياً)',100,'🧑‍💼')">+ أضف للسلة</button>
+      </div>
+    </article>
+
+    <article class="card featured">
+      <div class="icon">👑</div>
+      <h3>تصميم السيرفر كامل</h3>
+      <p>تصميم كامل للسيرفر يشمل الرومات، الرتب، أسئلة أول الدخول، البوتات، وكل الإعدادات.</p>
+      <div class="card-foot">
+        <div class="price">360 ر.س</div>
+        <button class="btn sm" type="button" onclick="addToCart('srv-full','تصميم السيرفر كامل',360,'👑')">+ أضف للسلة</button>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="bots"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">OUR COLLECTION</div><h2>معرض البوتات</h2></div><p>اضغط على أي بوت لعرض تفاصيله، أو اضغط (+ أضف للسلة) لتجميع طلبك.</p></div>
+  <div class="grid">
+    <article class="card" data-bot="quran" tabindex="0" role="button" aria-label="عرض تفاصيل بوت القرآن الكريم">
+      <div class="icon">📖</div>
+      <h3>بوت القرآن الكريم</h3>
+      <p>تشغيل تلاوات القرآن الكريم وأذكار تلقائية على مدار الساعة داخل الرومات الصوتية والكتابية.</p>
+      <div class="card-foot">
+        <div class="price">20 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-quran','بوت القرآن الكريم',20,'📖')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="azkar" tabindex="0" role="button" aria-label="عرض تفاصيل بوت الأذكار">
+      <div class="icon">🕌</div>
+      <h3>بوت الأذكار</h3>
+      <p>إرسال أذكار الصباح والمساء والأدعية والآيات القرآنية تلقائياً بجدول منظم في السيرفر.</p>
+      <div class="card-foot">
+        <div class="price">25 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-azkar','بوت الأذكار',25,'🕌')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="giveaway" tabindex="0" role="button" aria-label="عرض تفاصيل بوت القيفاوي">
+      <div class="icon">🎁</div>
+      <h3>بوت القيفاوي</h3>
+      <p>إنشاء وإدارة المسابقات والسحوبات (Giveaways) بسهولة مع اختيار الفائزين تلقائياً.</p>
+      <div class="card-foot">
+        <div class="price">30 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-giveaway','بوت القيفاوي',30,'🎁')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="voice" tabindex="0" role="button" aria-label="عرض تفاصيل بوت الرومات الصوتية">
+      <div class="icon">🎙️</div>
+      <h3>بوت الرومات الصوتية</h3>
+      <p>إنشاء رومات صوتية مؤقتة أو ثابتة تلقائياً مع لوحة تحكم كاملة للعضو في رومه.</p>
+      <div class="card-foot">
+        <div class="price">30 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-voice','بوت الرومات الصوتية',30,'🎙️')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="events" tabindex="0" role="button" aria-label="عرض تفاصيل بوت الفعاليات">
+      <div class="icon">🎉</div>
+      <h3>بوت الفعاليات</h3>
+      <p>تنظيم ألعاب وتحديات وفعاليات تفاعلية لتنشيط السيرفر مع نظام نقاط ومتصدرين.</p>
+      <div class="card-foot">
+        <div class="price">50 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-events','بوت الفعاليات',50,'🎉')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="ads" tabindex="0" role="button" aria-label="عرض تفاصيل بوت الإعلانات">
+      <div class="icon">📢</div>
+      <h3>بوت الإعلانات</h3>
+      <p>نشر الإعلانات والتنبيهات في السيرفر بتنسيق احترافي مع جدولة الإرسال والمنشن التلقائي.</p>
+      <div class="card-foot">
+        <div class="price">50 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-ads','بوت الإعلانات',50,'📢')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="leveling" tabindex="0" role="button" aria-label="عرض تفاصيل بوت اللفل والنشاط">
+      <div class="icon">📈</div>
+      <h3>بوت اللفل والنشاط (Leveling)</h3>
+      <p>حساب نقاط الخبرة (XP) وتفاعل الأعضاء كتابياً وصوتياً مع رتب تلقائية ولوحة متصدرين.</p>
+      <div class="card-foot">
+        <div class="price">60 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-leveling','بوت اللفل والنشاط (Leveling)',60,'📈')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="tickets" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت التذاكر">
+      <div class="icon">🎫</div>
+      <h3>بوت التذاكر</h3>
+      <p>نظام تذاكر منظم لاستقبال طلبات الأعضاء والتواصل مع فريق الدعم.</p>
+      <div class="card-foot">
+        <div class="price">100 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-tickets','بوت التذاكر',100,'🎫')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="suggestions" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت الاقتراحات">
+      <div class="icon">💡</div>
+      <h3>بوت الاقتراحات</h3>
+      <p>استقبال اقتراحات الأعضاء وإتاحة التصويت عليها ومتابعة قرارات الإدارة.</p>
+      <div class="card-foot">
+        <div class="price">120 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-suggestions','بوت الاقتراحات',120,'💡')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="welcome" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت الترحيب المتقدم">
+      <div class="icon">👋</div>
+      <h3>بوت الترحيب المتقدم</h3>
+      <p>ترحيب تلقائي بالأعضاء الجدد برسائل وإعدادات قابلة للتخصيص.</p>
+      <div class="card-foot">
+        <div class="price">130 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-welcome','بوت الترحيب المتقدم',130,'👋')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="admin" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت الإدارة">
+      <div class="icon">⚙️</div>
+      <h3>بوت الإدارة</h3>
+      <p>أدوات إدارية تساعد المشرفين على تنظيم السيرفر وإدارة الأعضاء.</p>
+      <div class="card-foot">
+        <div class="price">180 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-admin','بوت الإدارة',180,'⚙️')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="protection" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت الحماية">
+      <div class="icon">🛡️</div>
+      <h3>بوت الحماية</h3>
+      <p>مزايا للمساعدة في حماية السيرفر ومراقبة الأنشطة والإجراءات.</p>
+      <div class="card-foot">
+        <div class="price">220 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-protection','بوت الحماية',220,'🛡️')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-bot="allinone" tabindex="0" role="button" aria-label="مشاهدة فيديو بوت الإدارة المتكامل">
+      <div class="icon">👑</div>
+      <h3>بوت الإدارة المتكامل</h3>
+      <p>مجموعة أدوات إدارية متقدمة وسجلات لمتابعة إجراءات الإدارة.</p>
+      <div class="card-foot">
+        <div class="price">400 ر.س</div>
+        <div class="card-btns">
+          <button class="btn sm" type="button" onclick="event.stopPropagation();addToCart('bot-allinone','بوت الإدارة المتكامل',400,'👑')">+ للسلة</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="run-bot"><div class="wrap">
+  <div class="section-head">
+    <div><div class="kicker">DESKTOP CMD GUIDE</div><h2>كيف تشغل البوت من سطح المكتب</h2></div>
+    <p>افتح مجلد البوت وشغّل الأوامر من موجه الأوامر (CMD) بخطوات بسيطة.</p>
+  </div>
+  <div class="guide-grid">
+    <article class="card">
+      <div class="icon">💻</div>
+      <h3>1. فتح موجه الأوامر وتثبيت الحزم</h3>
+      <p>افتح مجلد البوت الموجود على سطح المكتب، ثم اضغط في شريط المسار بالأعلى واكتب <b>cmd</b> واضغط Enter، ثم نفّذ أمر التثبيت:</p>
+      <div class="cmd-window">
+        <div class="cmd-bar">
+          <span>Command Prompt (CMD)</span>
+          <button class="copy-btn" type="button" onclick="copyCmd('npm install')">نسخ</button>
+        </div>
+        <div class="cmd-body">
+          <div><span class="comment"># داخل مجلد البوت على سطح المكتب</span></div>
+          <div>C:\Users\Desktop\bot&gt; <strong>npm install</strong></div>
+          <div class="ok">added packages successfully ✓</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="icon">⚡</div>
+      <h3>2. تشغيل البوت بكود التشغيل</h3>
+      <p>بعد اكتمال التثبيت، اكتب أمر التشغيل <b>npm run dev</b> (أو <b>node index.js</b> حسب إعداد مشروعك) واضغط Enter لبدء تشغيل البوت:</p>
+      <div class="cmd-window">
+        <div class="cmd-bar">
+          <span>Command Prompt (CMD)</span>
+          <button class="copy-btn" type="button" onclick="copyCmd('npm run dev')">نسخ</button>
+        </div>
+        <div class="cmd-body">
+          <div><span class="comment"># تشغيل البوت</span></div>
+          <div>C:\Users\Desktop\bot&gt; <strong>npm run dev</strong></div>
+          <div><span class="comment"># أو: node index.js</span></div>
+          <div class="ok">[HADAF BOTS] Bot is online and ready! ⚡</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="custom"><div class="wrap"><div class="custom">
+  <div><div class="kicker">MADE FOR YOUR IDEA</div><h2>تحتاج بوتًا بفكرة خاصة؟</h2><p>اشرح لنا فكرتك واحتياج سيرفرك، ونتواصل معك لمناقشة تفاصيل البرمجة المخصصة.</p><div class="price">550 ر.س <small>برمجة بوت حسب اختيار العميل</small></div></div>
+  <button class="btn" type="button" onclick="addToCart('srv-custom','برمجة بوت خاص',550,'🛠️')">+ أضف البرمجة الخاصة للسلة</button>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">SIMPLE PROCESS</div><h2>كيف تطلب؟</h2></div><p>خطوات واضحة من أول تواصل حتى الاتفاق على تفاصيل الخدمة.</p></div>
+  <div class="steps">
+    <div class="step"><strong>01 / تواصل</strong><h3>اختر وأضف للسلة</h3><p>تصفح الأقسام وأضف البوتات والخدمات التي تناسبك إلى السلة الذكية.</p></div>
+    <div class="step"><strong>02 / التفاصيل</strong><h3>أرسل الطلب</h3><p>افتح السلة واضغط إرسال عبر الواتساب لتصلنا القائمة كاملة بالمجموع.</p></div>
+    <div class="step"><strong>03 / الاتفاق</strong><h3>تأكيد الطلب</h3><p>يتم الاتفاق على التفاصيل والسعر وطريقة التسليم بوضوح على 0540690511.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <div><div class="kicker">LET'S TALK</div><h2 style="margin:5px 0;font-size:30px">جاهز تطور سيرفرك؟</h2><p>تواصل معنا عبر WhatsApp على الرقم 0540690511 للاستفسار أو طلب إحدى خدمات هدف بوتس (HADAF BOTS).</p></div>
+  <div class="actions">
+    <a class="btn" href="https://wa.me/966540690511" target="_blank" rel="noopener">تواصل عبر WhatsApp</a>
+  </div>
+</div></div></section>
+</main>
+
+<!-- Bot Details Modal -->
+<div class="bot-modal" id="botModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    <div class="modal-head">
+      <div class="modal-icon" id="modalIcon">👑</div>
+      <div>
+        <div class="modal-tag" id="modalTag">فيديو شرح واستعراض البوت</div>
+        <h3 id="modalTitle">بوت الإدارة المتكامل</h3>
+      </div>
+    </div>
+
+    <div class="yt-frame-wrap" id="ytFrameWrap">
+      <iframe id="ytPlayer" src="" title="فيديو شرح البوت" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+    </div>
+    <div class="yt-fallback" id="ytFallback">
+      <span>في حال لم يعمل الفيديو داخل الصفحة:</span>
+      <a id="ytDirectLink" href="#" target="_blank" rel="noopener">افتح الفيديو مباشرة على YouTube ↗</a>
+    </div>
+
+    <ul class="modal-features" id="modalFeatures"></ul>
+
+    <div class="modal-footer">
+      <div class="modal-price-box">
+        <span>السعر المعتمد (غير قابل للتفاوض)</span>
+        <strong id="modalPrice">400 ر.س</strong>
+      </div>
+      <div class="card-btns">
+        <button class="btn ghost" type="button" id="modalAddCartBtn">+ أضف للسلة</button>
+        <a class="btn" id="modalOrderBtn" href="https://wa.me/966540690511" target="_blank" rel="noopener">اطلب الآن via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Smart Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+  <div class="cart-head">
+    <h3>🛒 سلة المشتريات</h3>
+    <button class="modal-close" style="position:static" id="cartCloseBtn" aria-label="إغلاق السلة">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="empty-icon">🛍️</div>
+      السلة فارغة حالياً<br>اختر البوتات والخدمات لإضافتها هنا.
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span>الإجمالي</span>
+      <strong id="cartTotal">0 ر.س</strong>
+    </div>
+    <div class="cart-actions">
+      <a class="btn" id="cartCheckoutBtn" href="#" target="_blank" rel="noopener" style="pointer-events:none;opacity:0.5">إرسال الطلب عبر WhatsApp</a>
+      <button class="cart-clear" type="button" id="cartClearBtn">تفريغ السلة</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<footer><div class="wrap foot"><span>© 2026 هدف بوتس (HADAF BOTS). جميع الحقوق محفوظة.</span><span>Smart Bot Solutions • 0540690511</span></div></footer>
+
+<script>
+const BOTS_DATA = {
+  quran: {
+    id: "bot-quran",
+    icon: "📖",
+    title: "بوت القرآن الكريم",
+    priceNum: 20,
+    price: "20 ر.س",
+    youtubeId: "",
+    features: [
+      "بث متواصل للقرآن الكريم داخل الرومات الصوتية 24/7",
+      "إمكانية اختيار القارئ والسورة بسهولة",
+      "إرسال أذكار وتنبيهات إسلامية تلقائياً في الرومات الكتابية",
+      "استقرار عالٍ وجودة صوت نقية"
+    ]
+  },
+  azkar: {
+    id: "bot-azkar",
+    icon: "🕌",
+    title: "بوت الأذكار",
+    priceNum: 25,
+    price: "25 ر.س",
+    youtubeId: "",
+    features: [
+      "إرسال أذكار الصباح والمساء تلقائياً في أوقاتها",
+      "نشر أدعية وآيات قرآنية وأحاديث بتصميم أنيق (Embed)",
+      "تحديد الفاصل الزمني للإرسال حسب رغبة الإدارة",
+      "إمكانية تشغيل البوت في أكثر من روم بسهولة"
+    ]
+  },
+  giveaway: {
+    id: "bot-giveaway",
+    icon: "🎁",
+    title: "بوت القيفاوي",
+    priceNum: 30,
+    price: "30 ر.س",
+    youtubeId: "",
+    features: [
+      "إنشاء سحوبات ومسابقات بوقت محدد وعدد فائزين مخصص",
+      "زر دخول تفاعلي وإلغاء المشاركة بضغطة زر",
+      "اختيار الفائزين بشكل عشوائي وعادل تلقائياً",
+      "إمكانية إعادة السحب (Reroll) في أي وقت"
+    ]
+  },
+  voice: {
+    id: "bot-voice",
+    icon: "🎙️",
+    title: "بوت الرومات الصوتية",
+    priceNum: 30,
+    price: "30 ر.س",
+    youtubeId: "",
+    features: [
+      "إنشاء روم صوتي مؤقت خاص بالعضو فور دخوله",
+      "لوحة تحكم بأزرار (قفل، فتح، تغيير الاسم، تحديد العدد)",
+      "إمكانية طرد أو كتم أي عضو داخل الروم الخاص",
+      "حذف الروم تلقائياً فور خروج الجميع منه"
+    ]
+  },
+  events: {
+    id: "bot-events",
+    icon: "🎉",
+    title: "بوت الفعاليات",
+    priceNum: 50,
+    price: "50 ر.س",
+    youtubeId: "",
+    features: [
+      "مجموعة ألعاب وتحديات تفاعلية لتنشيط السيرفر",
+      "نظام نقاط وترتيب متصدرين (Leaderboard) تلقائي",
+      "أوامر إدارة الفعاليات وإعلان الفائزين بسهولة",
+      "إمكانية تخصيص الجوائز والنقاط لكل فعالية"
+    ]
+  },
+  ads: {
+    id: "bot-ads",
+    icon: "📢",
+    title: "بوت الإعلانات",
+    priceNum: 50,
+    price: "50 ر.س",
+    youtubeId: "",
+    features: [
+      "إرسال إعلانات ومنشورات بتصميم منسق (Embed) وصور",
+      "دعم المنشن التلقائي للرتب أو للجميع",
+      "جدولة الإعلانات للنشر في أوقات محددة",
+      "لوحة أوامر بسيطة وسريعة لمسؤولي الإعلانات"
+    ]
+  },
+  leveling: {
+    id: "bot-leveling",
+    icon: "📈",
+    title: "بوت اللفل والنشاط (Leveling)",
+    priceNum: 60,
+    price: "60 ر.س",
+    youtubeId: "",
+    features: [
+      "حساب نقاط الخبرة (XP) للرسائل والتواجد في الرومات الصوتية",
+      "بطاقة مستوى (Rank Card) احترافية لكل عضو",
+      "منح رتب تلقائية عند الوصول لمستوى معين",
+      "لوحة متصدرين (Leaderboard) لأكثر الأعضاء تفاعلاً"
+    ]
+  },
+  tickets: {
+    id: "bot-tickets",
+    icon: "🎫",
+    title: "بوت التذاكر",
+    priceNum: 100,
+    price: "100 ر.س",
+    youtubeId: "vKPCknpg1CY",
+    features: [
+      "لوحة فتح تذاكر بأزرار متعددة الأقسام",
+      "إنشاء قناة خاصة للعضو وفريق الدعم تلقائياً",
+      "زر استلام التذكرة من المشرف + إغلاقها",
+      "حفظ سجل المحادثة بالكامل (Transcript)"
+    ]
+  },
+  suggestions: {
+    id: "bot-suggestions",
+    icon: "💡",
+    title: "بوت الاقتراحات",
+    priceNum: 120,
+    price: "120 ر.س",
+    youtubeId: "AcPBlP5ZXz8",
+    features: [
+      "تنسيق تلقائي لأي اقتراح يكتبه العضو",
+      "أزرار تصويت تفاعلية (موافق / معارض)",
+      "قبول أو رفض الاقتراح من الإدارة مع السبب",
+      "إشعار خاص لصاحب الاقتراح بالنتيجة"
+    ]
+  },
+  welcome: {
+    id: "bot-welcome",
+    icon: "👋",
+    title: "بوت الترحيب المتقدم",
+    priceNum: 130,
+    price: "130 ر.س",
+    youtubeId: "fk_uUm81r5U",
+    features: [
+      "بطاقة ترحيب مخصصة عند دخول كل عضو جديد",
+      "إعطاء رتبة العضو تلقائياً فور الانضمام",
+      "إظهار رقم العضو وتوجيهه لأهم الرومات",
+      "إمكانية تعديل النص والصورة واللون بسهولة"
+    ]
+  },
+  admin: {
+    id: "bot-admin",
+    icon: "⚙️",
+    title: "بوت الإدارة",
+    priceNum: 180,
+    price: "180 ر.س",
+    youtubeId: "7n1JqUN2iXY",
+    features: [
+      "أوامر إدارية سريعة (طرد، حظر، ميوت، تحذير)",
+      "التحكم بالرومات (قفل، فتح، مسح الرسائل)",
+      "سجل تحذيرات منظم لكل عضو مع السبب",
+      "نظام صلاحيات دقيق لكل رتبة إدارية"
+    ]
+  },
+  protection: {
+    id: "bot-protection",
+    icon: "🛡️",
+    title: "بوت الحماية",
+    priceNum: 220,
+    price: "220 ر.س",
+    youtubeId: "0Ljgtg-qlYs",
+    features: [
+      "حظر الروابط المزعجة والسبام بشكل تلقائي",
+      "حماية ضد حذف الرومات أو الرتب بشكل جماعي",
+      "سجل تنبيهات أمني فوري للإدارة العليا",
+      "قائمة سماح (Whitelist) للإدارة الموثوقة"
+    ]
+  },
+  allinone: {
+    id: "bot-allinone",
+    icon: "👑",
+    title: "بوت الإدارة المتكامل",
+    priceNum: 400,
+    price: "400 ر.س",
+    youtubeId: "Z_RITOmoSjs",
+    features: [
+      "يجمع الإدارة المتقدمة والسجلات الشاملة في بوت واحد",
+      "مراقبة دقيقة لكل حركة (رسائل، رتب، رومات، صوت)",
+      "نظام رتب تفاعلي وإحصائيات نشاط المشرفين",
+      "استقرار عالٍ ولوحة تحكم أوامر متكاملة"
+    ]
+  }
+};
+
+/* Smart Cart Logic */
+let cart = [];
+const cartCountEl = document.getElementById("cartCount");
+const cartBodyEl = document.getElementById("cartBody");
+const cartTotalEl = document.getElementById("cartTotal");
+const cartCheckoutBtn = document.getElementById("cartCheckoutBtn");
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const toastEl = document.getElementById("toast");
+
+try {
+  const saved = localStorage.getItem("hadaf_bots_cart");
+  if (saved) cart = JSON.parse(saved);
+} catch (e) {}
+
+function showToast(msg, icon = "✓", price = "", status = "") {
+  if (status) {
+    toastEl.innerHTML = `
+      <div class="toast-icon">${icon}</div>
+      <div class="toast-info">
+        <span class="toast-status">${status}</span>
+        <span class="toast-title">${msg}</span>
+        ${price ? `<span class="toast-price">${price} ر.س</span>` : ""}
+      </div>
+    `;
+  } else {
+    toastEl.innerHTML = `<div class="toast-icon" style="width:34px;height:34px;font-size:16px">${icon}</div><div class="toast-title">${msg}</div>`;
+  }
+  toastEl.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+function saveCart() {
+  try { localStorage.setItem("hadaf_bots_cart", JSON.stringify(cart)); } catch (e) {}
+}
+
+function addToCart(id, title, price, icon) {
+  if (cart.some(item => item.id === id)) {
+    showToast(title, icon, price, "موجود مسبقاً في السلة");
+    openCart();
+    return;
+  }
+  cart.push({ id, title, price, icon });
+  saveCart();
+  renderCart();
+  openCart();
+  showToast(title, icon, price, "تم الإضافة للسلة ✓");
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  cartCountEl.textContent = cart.length;
+  if (cart.length === 0) {
+    cartBodyEl.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛍️</div>السلة فارغة حالياً<br>اختر البوتات والخدمات لإضافتها هنا.</div>`;
+    cartTotalEl.textContent = "0 ر.س";
+    cartCheckoutBtn.style.pointerEvents = "none";
+    cartCheckoutBtn.style.opacity = "0.5";
+    cartCheckoutBtn.href = "#";
+    return;
+  }
+
+  let total = 0;
+  cartBodyEl.innerHTML = cart.map(item => {
+    total += item.price;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div>
+            <div class="cart-item-name">${item.title}</div>
+            <div class="cart-item-price">${item.price} ر.س</div>
+          </div>
+        </div>
+        <button class="cart-remove" type="button" onclick="removeFromCart('${item.id}')" aria-label="حذف">✕</button>
+      </div>
+    `;
+  }).join("");
+
+  cartTotalEl.textContent = `${total} ر.س`;
+  const lines = cart.map((item, i) => `${i + 1}. ${item.title} - ${item.price} ر.س`).join("\n");
+  const msg = encodeURIComponent(`السلام عليكم، أرغب في طلب الخدمات التالية من هدف بوتس:\n\n${lines}\n\nالإجمالي: ${total} ر.س`);
+  cartCheckoutBtn.href = `https://wa.me/966540690511?text=${msg}`;
+  cartCheckoutBtn.style.pointerEvents = "auto";
+  cartCheckoutBtn.style.opacity = "1";
+}
+
+function openCart() {
+  cartDrawer.classList.add("open");
+  cartOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCart() {
+  cartDrawer.classList.remove("open");
+  cartOverlay.classList.remove("open");
+  if (!modal.classList.contains("open")) document.body.style.overflow = "";
+}
+
+document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
+document.getElementById("cartClearBtn").addEventListener("click", clearCart);
+
+/* Modal Logic */
+const modal = document.getElementById("botModal");
+const modalClose = document.getElementById("modalClose");
+const modalIcon = document.getElementById("modalIcon");
+const modalTag = document.getElementById("modalTag");
+const modalTitle = document.getElementById("modalTitle");
+const modalFeatures = document.getElementById("modalFeatures");
+const modalPrice = document.getElementById("modalPrice");
+const modalOrderBtn = document.getElementById("modalOrderBtn");
+const modalAddCartBtn = document.getElementById("modalAddCartBtn");
+const ytFrameWrap = document.getElementById("ytFrameWrap");
+const ytFallback = document.getElementById("ytFallback");
+const ytPlayer = document.getElementById("ytPlayer");
+const ytDirectLink = document.getElementById("ytDirectLink");
+
+function openBotModal(key) {
+  const bot = BOTS_DATA[key];
+  if (!bot) return;
+  modalIcon.textContent = bot.icon;
+  modalTitle.textContent = bot.title;
+  modalPrice.textContent = bot.price;
+  modalFeatures.innerHTML = bot.features.map(item => `<li>${item}</li>`).join("");
+
+  if (bot.youtubeId) {
+    modalTag.textContent = "فيديو شرح واستعراض البوت";
+    ytFrameWrap.style.display = "block";
+    ytFallback.style.display = "flex";
+    ytPlayer.src = `https://www.youtube.com/embed/${bot.youtubeId}?autoplay=1&rel=0`;
+    ytDirectLink.href = `https://www.youtube.com/watch?v=${bot.youtubeId}`;
+  } else {
+    modalTag.textContent = "تفاصيل ومميزات البوت";
+    ytFrameWrap.style.display = "none";
+    ytFallback.style.display = "none";
+    ytPlayer.src = "";
+  }
+
+  modalAddCartBtn.onclick = () => addToCart(bot.id, bot.title, bot.priceNum, bot.icon);
+
+  const msg = encodeURIComponent(`السلام عليكم، أرغب في طلب (${bot.title}) بسعر ${bot.price}`);
+  modalOrderBtn.href = `https://wa.me/966540690511?text=${msg}`;
+
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeBotModal() {
+  ytPlayer.src = "";
+  modal.classList.remove("open");
+  if (!cartDrawer.classList.contains("open")) document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".card[data-bot]").forEach(card => {
+  card.addEventListener("click", () => openBotModal(card.dataset.bot));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openBotModal(card.dataset.bot);
+    }
+  });
+});
+
+modalClose.addEventListener("click", closeBotModal);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeBotModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (modal.classList.contains("open")) closeBotModal();
+    if (cartDrawer.classList.contains("open")) closeCart();
+  }
+});
+
+function copyCmd(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast("تم نسخ الأمر: " + text);
+  });
+}
+
+renderCart();
+</script>
+</body>
+</html>
